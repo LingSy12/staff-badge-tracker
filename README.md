@@ -1,20 +1,26 @@
 # Staff badge detection and tracking
 
-Python and OpenCV implementation for overhead video. The assessment report and the sample_results folder document the reference run. The source video is excluded.
+Python and OpenCV implementation for overhead video. See the [assessment report](FootfallCam_AI_Evaluation.docx), [sample video](sample.mp4) and [frame-by-frame results](sample_results/frames.csv).
 
-FootfallCam AI Evaluation
-Ling Sie Yek
+## Detection examples
 
-Run the detector
-----------------
+| Light shirt | Brief occlusion | Dark jacket |
+|:---:|:---:|:---:|
+| ![Green box on the light shirt](images/frame-430.png) | ![Amber tracking estimate](images/frame-879.png) | ![Green box on the dark jacket](images/frame-1022.png) |
+| Frame 430 · (524, 628) | Frame 879 · (519, 683) | Frame 1,022 · (552, 116) |
+
+Green boxes show direct badge matches. Amber shows an estimated position from optical flow. The crops use coordinates from the full 960 × 720 image, measured from its top left.
+
+Of 1,341 frames, the tracker found **170 direct matches** and **448 additional tracked positions**. The remaining 723 frames are unconfirmed. These counts describe coverage on the sample used to choose the templates.
+
+## Run the detector
 Clone or download this repository to a writable directory. Open Command Prompt in the
 project folder. Use 64-bit Python 3.11, then run these commands.
 
     python -m pip install -r requirements.txt
-    python detect.py "C:\Videos\sample.mp4" --preview
+    python detect.py sample.mp4 --preview
 
-Replace the example path with the actual video path. The video is not
-included. Once dependencies are installed, processing runs offline on
+Once dependencies are installed, processing runs offline on
 the CPU. Omit --preview for CSV only. If Windows uses the Python
 launcher, substitute py -3.11 for python in both commands.
 
