@@ -1,6 +1,10 @@
 # Staff badge detection and tracking
 
-Python and OpenCV implementation for overhead video. See the [assessment report](FootfallCam_AI_Evaluation.docx), [sample video](sample.mp4) and [frame-by-frame results](sample_results/frames.csv).
+[**Download complete ZIP**](https://github.com/LingSy12/staff-badge-tracker/releases/download/v1.0.0/FootfallCam_AI_Complete.zip) | [**Download review.mp4**](https://github.com/LingSy12/staff-badge-tracker/releases/download/v1.0.0/review.mp4)
+
+[Original video](sample.mp4) · [Assessment report](FootfallCam_AI_Evaluation.docx) · [Frame coordinates](sample_results/frames.csv) · [Intervals](sample_results/intervals.csv)
+
+This Python and OpenCV project locates a moving staff badge in overhead video. The complete ZIP includes `sample_results/review.mp4`. GitHub’s automatic source archive omits the video output. If the browser cannot play MPEG-4 Part 2 video, open the downloaded file in VLC.
 
 ## Detection examples
 
@@ -18,7 +22,7 @@ Clone or download this repository to a writable directory. Open Command Prompt i
 project folder. Use 64-bit Python 3.11, then run these commands.
 
     python -m pip install -r requirements.txt
-    python detect.py sample.mp4 --preview
+    python detect.py sample.mp4 --preview --out my_results
 
 Once dependencies are installed, processing runs offline on
 the CPU. Omit --preview for CSV only. If Windows uses the Python
@@ -49,11 +53,16 @@ Reuse your own samples later with the following command.
 
 Output
 ------
-Each run creates a new timestamped folder in the working directory.
-Use --out my_results to specify a new output directory instead.
+The command above writes to a new folder called `my_results`. Choose a different unused folder for later runs or omit `--out` for a timestamped folder. The complete ZIP’s `sample_results` directory contains the original output from this command on Python 3.11, OpenCV 4.9.0 and NumPy 1.26.4.
+
+    python detect.py sample.mp4 --preview --out sample_results
+
+To reproduce that command exactly, start in a clean folder with the two Python files, `sample.mp4` and `target.npz`. The program will not overwrite an existing output directory.
+
 Keep about 260 MB free per minute of 25 fps footage for the temporary
 grayscale cache, plus room for the optional annotated video.
 
+```text
 frames.csv       One row per frame. "frame" is zero-based. "frame_1based"
                  is the same index plus one. Times assume a constant fps.
                  x and y give the tag centre in original pixels relative to
@@ -65,6 +74,7 @@ intervals.csv    Consecutive marked frames, both endpoints included.
 target.npz       Reusable reference crops and relative widths.
 review.mp4       Optional silent video. Green shows direct matches and
                  amber shows tracking estimates.
+```
 
 Implementation
 --------------

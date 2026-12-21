@@ -1,4 +1,4 @@
-"""Detect one moving staff badge in a fixed-camera video. See README.txt."""
+"""Detect one moving staff badge in a fixed-camera video. See README.md."""
 import argparse
 import csv
 import shutil
